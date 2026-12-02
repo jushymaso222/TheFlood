@@ -410,33 +410,51 @@ private static void previousPlayerPage(
 public static final class ForgeEvents {
 
     @SubscribeEvent
-    public static void onClientTick(
-            TickEvent.ClientTickEvent event
-    ) {
-        if (event.phase != TickEvent.Phase.END) {
-            return;
-        }
+public static void onClientTick(
+        TickEvent.ClientTickEvent event
+) {
+    if (event.phase != TickEvent.Phase.END) {
+        return;
+    }
 
-        Minecraft minecraft =
-                Minecraft.getInstance();
+    Minecraft minecraft =
+            Minecraft.getInstance();
 
-        long window =
-                minecraft.getWindow()
-                        .getWindow();
-
-        boolean tabDown =
-                minecraft.player != null
-                        && minecraft.level != null
-                        && InputConstants.isKeyDown(
-                                window,
-                                GLFW.GLFW_KEY_TAB
-                        );
-
+    /*
+     * Any open screen owns keyboard input.
+     *
+     * Also explicitly release our TAB interaction so
+     * state cannot carry over from gameplay into chat.
+     */
+    if (
+                minecraft.screen != null
+                        && !(minecraft.screen instanceof FloodMilestoneScreen)
+        ) {
         updateTabInteraction(
                 minecraft,
-                tabDown
+                false
         );
-    }
+
+        return;
+        }
+
+    long window =
+            minecraft.getWindow()
+                    .getWindow();
+
+    boolean tabDown =
+            minecraft.player != null
+                    && minecraft.level != null
+                    && InputConstants.isKeyDown(
+                            window,
+                            GLFW.GLFW_KEY_TAB
+                    );
+
+    updateTabInteraction(
+            minecraft,
+            tabDown
+    );
+}
 
     @SubscribeEvent
     public static void onMouseButton(
@@ -2229,7 +2247,14 @@ private static int getTabHealthColor(
                 minecraft.player == null
                         || minecraft.level == null
         ) {
-                return false;
+        return false;
+        }
+
+        if (
+                minecraft.screen != null
+                        && !(minecraft.screen instanceof FloodMilestoneScreen)
+        ) {
+        return false;
         }
 
         long window =

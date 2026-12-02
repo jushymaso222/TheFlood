@@ -1,10 +1,10 @@
 package com.jushymaso222.theflood.network;
-
 import com.jushymaso222.theflood.TheFlood;
-import com.jushymaso222.theflood.team.network.TeamNetworkingPackets;
+
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
+
 import com.jushymaso222.theflood.progression.network.SyncHeatPacket;
 import com.jushymaso222.theflood.guide.network.SyncServerSettingsPacket;
 import com.jushymaso222.theflood.elite.network.SyncEliteStatePacket;
@@ -19,6 +19,17 @@ import com.jushymaso222.theflood.guide.network.RequestServerSettingsPacket;
 import com.jushymaso222.theflood.elite.drops.boon.mimic.network.OpenMimicBoonScreenPacket;
 import com.jushymaso222.theflood.elite.drops.boon.mimic.network.SelectMimicMutation;
 import com.jushymaso222.theflood.elite.drops.boon.mimic.network.SyncMimicMutationPacket;
+import com.jushymaso222.theflood.elite.drops.boon.mimic.spiked.network.SyncSpikedStatePacket;
+import com.jushymaso222.theflood.elite.drops.boon.mimic.spiked.network.SpikedActionPacket;
+import com.jushymaso222.theflood.elite.drops.boon.mimic.shifting.network.ShiftingActionPacket;
+import com.jushymaso222.theflood.elite.drops.boon.mimic.shifting.network.BackstabActionPacket;
+import com.jushymaso222.theflood.team.network.TeamNetworkingPackets;
+import com.jushymaso222.theflood.elite.drops.boon.mimic.shifting.network.RequestBackstabTargetsPacket;
+import com.jushymaso222.theflood.elite.drops.boon.mimic.shifting.network.SyncBackstabTargetsPacket;
+import com.jushymaso222.theflood.elite.drops.boon.mimic.undying.network.SyncUndyingStatePacket;
+import com.jushymaso222.theflood.elite.drops.boon.mimic.frenzied.network.SyncFrenziedStatePacket;
+import com.jushymaso222.theflood.elite.drops.boon.mimic.frenzied.network.ActivateBerserkPacket;
+import net.minecraftforge.network.NetworkDirection;
 
 public final class FloodNetwork {
 
@@ -41,6 +52,82 @@ public final class FloodNetwork {
     }
 
     public static void register() {
+
+        CHANNEL.messageBuilder(
+                SyncFrenziedStatePacket.class,
+                id++,
+                NetworkDirection.PLAY_TO_CLIENT
+        )
+                .encoder(SyncFrenziedStatePacket::encode)
+                .decoder(SyncFrenziedStatePacket::decode)
+                .consumerNetworkThread(SyncFrenziedStatePacket::handle)
+                .add();
+
+        CHANNEL.messageBuilder(
+                ActivateBerserkPacket.class,
+                id++,
+                NetworkDirection.PLAY_TO_SERVER
+        )
+                .encoder(ActivateBerserkPacket::encode)
+                .decoder(ActivateBerserkPacket::decode)
+                .consumerNetworkThread(ActivateBerserkPacket::handle)
+                .add();
+
+        CHANNEL.registerMessage(
+                id++,
+                SyncUndyingStatePacket.class,
+                SyncUndyingStatePacket::encode,
+                SyncUndyingStatePacket::decode,
+                SyncUndyingStatePacket::handle
+        );
+
+        CHANNEL.registerMessage(
+                id++,
+                RequestBackstabTargetsPacket.class,
+                RequestBackstabTargetsPacket::encode,
+                RequestBackstabTargetsPacket::decode,
+                RequestBackstabTargetsPacket::handle
+        );
+
+        CHANNEL.registerMessage(
+                id++,
+                SyncBackstabTargetsPacket.class,
+                SyncBackstabTargetsPacket::encode,
+                SyncBackstabTargetsPacket::decode,
+                SyncBackstabTargetsPacket::handle
+        );
+
+        CHANNEL.registerMessage(
+                id++,
+                BackstabActionPacket.class,
+                BackstabActionPacket::encode,
+                BackstabActionPacket::decode,
+                BackstabActionPacket::handle
+        );
+
+        CHANNEL.registerMessage(
+                id++,
+                ShiftingActionPacket.class,
+                ShiftingActionPacket::encode,
+                ShiftingActionPacket::decode,
+                ShiftingActionPacket::handle
+        );
+
+        CHANNEL.registerMessage(
+                id++,
+                SpikedActionPacket.class,
+                SpikedActionPacket::encode,
+                SpikedActionPacket::decode,
+                SpikedActionPacket::handle
+        );
+
+        CHANNEL.registerMessage(
+                id++,
+                SyncSpikedStatePacket.class,
+                SyncSpikedStatePacket::encode,
+                SyncSpikedStatePacket::decode,
+                SyncSpikedStatePacket::handle
+        );
 
         CHANNEL.registerMessage(
                 id++,

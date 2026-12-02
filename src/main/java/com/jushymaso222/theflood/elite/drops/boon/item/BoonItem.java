@@ -14,6 +14,8 @@ import net.minecraft.world.level.Level;
 
 import com.jushymaso222.theflood.network.FloodNetwork;
 import com.jushymaso222.theflood.elite.drops.boon.mimic.network.OpenMimicBoonScreenPacket;
+import com.jushymaso222.theflood.elite.drops.boon.BoonData;
+import com.jushymaso222.theflood.elite.drops.boon.mimic.PlayerMimicMutationData;
 
 import net.minecraftforge.network.PacketDistributor;
 
@@ -94,25 +96,68 @@ public final class BoonItem
         }
 
         boolean activated =
-                BoonManager.tryActivate(
+                        BoonManager.tryActivate(
+                                serverPlayer,
+                                boonType
+                        );
+
+                if (!activated) {
+
+        /*
+        * Mimic mutations are lost on death, but the
+        * remaining Boon duration continues as a lockout.
+        */
+        if (
+                BoonData.hasBoon(
                         serverPlayer,
-                        boonType
+                        BoonType.MIMIC
+                )
+                && PlayerMimicMutationData.getActiveMutation(
+                        serverPlayer
+                ) == null
+        ) {
+                long remainingTicks =
+                        BoonData.getRemainingTicks(
+                                serverPlayer
+                        );
+
+                long totalSeconds =
+                        Math.max(
+                                0L,
+                                remainingTicks / 20L
+                        );
+
+                long minutes =
+                        totalSeconds / 60L;
+
+                long seconds =
+                        totalSeconds % 60L;
+
+                serverPlayer.displayClientMessage(
+                        Component.literal(
+                                "You cannot activate another Boon for "
+                                        + minutes
+                                        + "m "
+                                        + seconds
+                                        + "s."
+                        ),
+                        true
                 );
+        } else {
+                serverPlayer.displayClientMessage(
+                        Component.literal(
+                                "You already have an active Boon."
+                        ),
+                        true
+                );
+        }
 
-        if (!activated) {
-            serverPlayer.displayClientMessage(
-                    Component.literal(
-                            "You already have an active Boon."
-                    ),
-                    true
-            );
-
-            /*
-            * Failed activation does NOT consume it.
-            */
-            return InteractionResultHolder.fail(
-                    stack
-            );
+        /*
+        * Failed activation does NOT consume it.
+        */
+        return InteractionResultHolder.fail(
+                stack
+        );
         }
 
         stack.shrink(

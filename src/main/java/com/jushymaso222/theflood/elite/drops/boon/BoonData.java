@@ -23,6 +23,48 @@ public final class BoonData {
         ).isBlank();
     }
 
+    public static void copyFrom(
+        ServerPlayer oldPlayer,
+        ServerPlayer newPlayer
+) {
+    if (
+            oldPlayer == null
+                    || newPlayer == null
+    ) {
+        return;
+    }
+
+    String activeBoon =
+            getActiveBoonId(
+                    oldPlayer
+            );
+
+    long endTime =
+            getEndTime(
+                    oldPlayer
+            );
+
+    if (
+            activeBoon == null
+                    || activeBoon.isEmpty()
+                    || endTime <= 0L
+    ) {
+        return;
+    }
+
+    newPlayer.getPersistentData()
+            .putString(
+                    ACTIVE_BOON_KEY,
+                    activeBoon
+            );
+
+    newPlayer.getPersistentData()
+            .putLong(
+                    BOON_END_TIME_KEY,
+                    endTime
+            );
+}
+
 
     public static String getActiveBoonId(
             ServerPlayer player

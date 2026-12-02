@@ -2,10 +2,12 @@ package com.jushymaso222.theflood.event;
 
 import com.jushymaso222.theflood.TheFlood;
 import com.jushymaso222.theflood.config.TheFloodConfig;
+
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.level.SleepFinishedTimeEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -16,6 +18,50 @@ import net.minecraftforge.fml.common.Mod;
 public class TimeEvents {
 
     private static double customWorldTime = -1;
+
+    @SubscribeEvent
+        public static void onSleepFinished(
+                SleepFinishedTimeEvent event
+        ) {
+        if (!(event.getLevel() instanceof ServerLevel level)) {
+                return;
+        }
+
+        if (level.dimension() != Level.OVERWORLD) {
+                return;
+        }
+
+        long currentTime =
+                customWorldTime >= 0
+                        ? (long) customWorldTime
+                        : level.getDayTime();
+
+        long currentDay =
+                Math.floorDiv(
+                        currentTime,
+                        24000L
+                );
+
+        long timeOfDay =
+                Math.floorMod(
+                        currentTime,
+                        24000L
+                );
+
+        if (timeOfDay < 13000L) {
+                return;
+        }
+
+        long nextMorning =
+                (currentDay + 1L) * 24000L;
+
+        customWorldTime =
+                nextMorning;
+
+        level.setDayTime(
+                nextMorning
+        );
+        }
 
     @SubscribeEvent
     public static void onLevelTick(TickEvent.LevelTickEvent event) {

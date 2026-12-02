@@ -3,7 +3,6 @@ package com.jushymaso222.theflood.elite.drops.boon.effect;
 import com.jushymaso222.theflood.TheFlood;
 
 import net.minecraft.world.effect.MobEffect;
-
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -56,6 +55,55 @@ public final class BoonEffects {
                                     0x55D98B
                             )
             );
+
+    public static final RegistryObject<MobEffect> BOON_MIMIC_SPIKED =
+                EFFECTS.register(
+                        "spiked",
+                        () ->
+                                new BoonStatusEffect(
+                                        0x58A6FF
+                                )
+                );
+
+
+        public static final RegistryObject<MobEffect> BOON_MIMIC_SHIFTING =
+                EFFECTS.register(
+                        "shifting",
+                        () ->
+                                new BoonStatusEffect(
+                                        0xFFA24C
+                                )
+                );
+
+
+        public static final RegistryObject<MobEffect> BOON_MIMIC_UNDYING =
+                EFFECTS.register(
+                        "undying",
+                        () ->
+                                new BoonStatusEffect(
+                                        0x62D68B
+                                )
+                );
+
+
+        public static final RegistryObject<MobEffect> BOON_MIMIC_FRENZIED =
+                EFFECTS.register(
+                        "frenzied",
+                        () ->
+                                new BoonStatusEffect(
+                                        0xFF5A5A
+                                )
+                );
+
+
+        public static final RegistryObject<MobEffect> BOON_MIMIC_COMMANDER =
+                EFFECTS.register(
+                        "commander",
+                        () ->
+                                new BoonStatusEffect(
+                                        0xB06CFF
+                                )
+                );
 
 
     private BoonEffects() {

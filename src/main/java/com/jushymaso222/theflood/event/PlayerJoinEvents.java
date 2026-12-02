@@ -20,6 +20,8 @@ import com.jushymaso222.theflood.milestone.network.SyncMilestoneSnapshotPacket;
 import com.jushymaso222.theflood.progression.milestone.MilestoneManager;
 import com.jushymaso222.theflood.progression.milestone.MilestoneSnapshot;
 
+import com.jushymaso222.theflood.elite.drops.boon.BoonData;
+
 import net.minecraftforge.network.PacketDistributor;
 
 @Mod.EventBusSubscriber(
@@ -141,6 +143,11 @@ public final class PlayerJoinEvents {
         );
 
         HeatManager.copyMobUnlockAnnouncementState(
+                original,
+                replacement
+        );
+
+        BoonData.copyFrom(
                 original,
                 replacement
         );

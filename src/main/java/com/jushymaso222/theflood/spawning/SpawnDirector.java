@@ -680,6 +680,7 @@ public class SpawnDirector {
                 FLOOD_CONTROLLED_TAG,
                 true
         );
+        mob.addTag(FLOOD_CONTROLLED_TAG);
 
         /*
         * Roll Elite status once when the Flood mob

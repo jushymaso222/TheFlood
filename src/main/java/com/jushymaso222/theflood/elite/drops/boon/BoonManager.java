@@ -185,6 +185,14 @@ public final class BoonManager {
         return;
     }
 
+    if (type == BoonType.MIMIC) {
+        PlayerMimicMutationManager.restore(
+                player
+        );
+
+        return;
+        }
+
     MobEffect statusEffect =
             getStatusEffect(
                     type
